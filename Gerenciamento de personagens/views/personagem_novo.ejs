@@ -1,0 +1,42 @@
+<% titulo = 'Novo Personagem' %>
+
+<h1 class="mb-4">Criar Novo Personagem</h1>
+
+<form action="/personagens/novo" method="POST" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label for="nome" class="form-label">Nome do Personagem</label>
+    <input type="text" class="form-control" id="nome" name="nome" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="classe" class="form-label">Classe</label>
+    <input type="text" class="form-control" id="classe" name="classe" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="raca" class="form-label">Raça</label>
+    <input type="text" class="form-control" id="raca" name="raca" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="descricao" class="form-label">Descrição do Personagem</label>
+    <textarea class="form-control" id="descricao" name="descricao" rows="4"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="imagem_personagem" class="form-label">Imagem do Personagem</label>
+    <input type="file" class="form-control" id="imagem_personagem" name="imagem_personagem" accept="image/*" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="equipamento" class="form-label">Equipamento</label>
+    <input type="text" class="form-control" id="equipamento" name="equipamento" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="imagem_equipamento" class="form-label">Imagem do Equipamento</label>
+    <input type="file" class="form-control" id="imagem_equipamento" name="imagem_equipamento" accept="image/*" required>
+  </div>
+
+  <button type="submit" class="btn btn-primary">Salvar Personagem</button>
+</form>

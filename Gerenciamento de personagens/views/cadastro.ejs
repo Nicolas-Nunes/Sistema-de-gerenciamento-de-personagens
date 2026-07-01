@@ -1,0 +1,32 @@
+<h1 class="text-center mb-4">Cadastro de Usuário</h1>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <form action="/cadastro" method="POST" enctype="multipart/form-data" class="card p-4 shadow-sm">
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome</label>
+        <input type="text" name="nome" id="nome" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">E-mail</label>
+        <input type="email" name="email" id="email" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="senha" class="form-label">Senha</label>
+        <input type="password" name="senha" id="senha" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="foto" class="form-label">Foto de Perfil</label>
+        <input type="file" name="foto" id="foto" class="form-control" accept="image/*">
+      </div>
+
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-success">Cadastrar</button>
+        <a href="/login" class="btn btn-outline-secondary">Já tem conta? Entrar</a>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<h1 class="text-center mb-4">Login</h1>
+
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <form action="/login" method="POST" class="card p-4 shadow-sm">
+      <div class="mb-3">
+        <label for="email" class="form-label">E-mail</label>
+        <input type="email" name="email" id="email" class="form-control" placeholder="Digite seu e-mail" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="senha" class="form-label">Senha</label>
+        <input type="password" name="senha" id="senha" class="form-control" placeholder="Digite sua senha" required>
+      </div>
+
+      <% if (erro) { %>
+        <div class="alert alert-danger text-center"><%= erro %></div>
+      <% } %>
+
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary">Entrar</button>
+        <a href="/cadastro" class="btn btn-outline-secondary">Não tem conta? Cadastre-se</a>
+      </div>
+    </form>
+  </div>
+</div>

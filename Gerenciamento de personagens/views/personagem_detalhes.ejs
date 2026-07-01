@@ -1,0 +1,38 @@
+<% /* Usa o layout padrão definido no app.js via express-ejs-layouts */ %>
+
+<div class="container personagem-container mt-4">
+
+  <h1 class="personagem-titulo text-center mb-2"><%= personagem.nome %></h1>
+  <p class="text-center text-muted mb-4">Personagem do jogador <strong><%= personagem.nome_usuario %></strong></p>
+
+  <div class="row justify-content-center align-items-center">
+    <div class="col-md-5 text-center">
+      <% if (personagem.imagem_personagem) { %>
+        <img src="/imagens/<%= personagem.imagem_personagem %>" alt="Imagem do personagem" class="personagem-imagem mb-3" />
+      <% } %>
+      <p><strong>Classe:</strong> <%= personagem.classe %></p>
+      <p><strong>Raça:</strong> <%= personagem.raca %></p>
+      <p><strong>Descrição:</strong><br><%= personagem.descricao %></p>
+    </div>
+
+    <div class="col-md-5 text-center">
+      <% if (personagem.imagem_equipamento) { %>
+        <img src="/imagens/<%= personagem.imagem_equipamento %>" alt="Imagem do equipamento" class="equipamento-imagem mb-3" />
+      <% } %>
+      <p><strong>Equipamento:</strong><br><%= personagem.equipamento %></p>
+    </div>
+  </div>
+
+  <div class="botoes-detalhes">
+    <% if (usuario && usuario.id === personagem.id_usuario) { %>
+      <a href="/personagens/editar/<%= personagem.id_personagem %>" class="btn btn-warning">✏️ Editar</a>
+
+      <form action="/personagens/deletar/<%= personagem.id_personagem %>" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este personagem?')">
+        <button type="submit" class="btn btn-danger">🗑️ Excluir</button>
+      </form>
+    <% } %>
+
+    <a href="/" class="btn btn-secondary">⬅️ Voltar</a>
+  </div>
+
+</div>

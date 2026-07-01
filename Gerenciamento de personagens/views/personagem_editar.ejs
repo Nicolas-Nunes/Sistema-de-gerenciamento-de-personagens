@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Personagem</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <h1 class="mb-4">Editar Personagem</h1>
+
+    <form action="/personagens/editar/<%= personagem.id_personagem %>" method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome</label>
+        <input type="text" class="form-control" id="nome" name="nome" value="<%= personagem.nome %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="classe" class="form-label">Classe</label>
+        <input type="text" class="form-control" id="classe" name="classe" value="<%= personagem.classe %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="raca" class="form-label">Raça</label>
+        <input type="text" class="form-control" id="raca" name="raca" value="<%= personagem.raca %>" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="descricao" class="form-label">Descrição</label>
+        <textarea class="form-control" id="descricao" name="descricao" rows="4"><%= personagem.descricao %></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="equipamento" class="form-label">Equipamento</label>
+        <input type="text" class="form-control" id="equipamento" name="equipamento" value="<%= personagem.equipamento %>" required>
+      </div>
+
+      <p>Imagem atual do personagem:</p>
+      <% if (personagem.imagem_personagem) { %>
+        <img src="/imagens/<%= personagem.imagem_personagem %>" width="100"><br>
+      <% } %>
+
+      <input type="hidden" name="imagem_personagem_atual" value="<%= personagem.imagem_personagem %>">
+
+      <div class="mb-3">
+        <label for="imagem_personagem" class="form-label">Nova imagem (opcional)</label>
+        <input type="file" class="form-control" name="imagem_personagem" accept="image/*">
+      </div>
+
+      <p>Imagem atual do equipamento:</p>
+      <% if (personagem.imagem_equipamento) { %>
+        <img src="/imagens/<%= personagem.imagem_equipamento %>" width="100"><br>
+      <% } %>
+
+      <input type="hidden" name="imagem_equipamento_atual" value="<%= personagem.imagem_equipamento %>">
+
+      <div class="mb-3">
+        <label for="imagem_equipamento" class="form-label">Nova imagem (opcional)</label>
+        <input type="file" class="form-control" name="imagem_equipamento" accept="image/*">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar alterações</button>
+    </form>
+</body>
+</html>

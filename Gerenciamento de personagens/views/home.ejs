@@ -1,0 +1,45 @@
+<div class="container home">
+
+  <h1 class="mb-4 text-center">Gerenciador de Personagens de RPG</h1>
+
+  <% if (usuario) { %>
+    <div class="mb-4 text-center">
+      <a href="/personagens/novo" class="btn btn-success">➕ Adicionar Novo Personagem</a>
+    </div>
+  <% } %>
+
+  <% if (personagens.length > 0) { %>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <% personagens.forEach(p => { %>
+        <div class="col">
+          <div class="card shadow-sm h-100 d-flex flex-column">
+            <% if (p.imagem_personagem) { %>
+              <img src="/imagens/<%= p.imagem_personagem %>" class="card-img-top" alt="Imagem do personagem">
+            <% } %>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title"><%= p.nome %></h5>
+              <span class="badge bg-primary"><%= p.classe %></span>
+              <span class="badge bg-secondary"><%= p.raca %></span>
+              <p class="mt-2"><%= p.descricao.length > 100 ? p.descricao.substring(0, 100) + '...' : p.descricao %></p>
+
+              <a href="/personagens/<%= p.id_personagem %>" class="btn btn-outline-primary mt-auto">Ver detalhes</a>
+
+              <% if (p.proprio) { %>
+                <div class="mt-2 d-flex justify-content-between">
+                  <a href="/personagens/editar/<%= p.id_personagem %>" class="btn btn-warning btn-sm">Editar</a>
+
+                  <form action="/personagens/deletar/<%= p.id_personagem %>" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este personagem?')">
+                    <button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+                  </form>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p class="text-muted text-center">Nenhum personagem cadastrado.</p>
+  <% } %>
+
+</div>
